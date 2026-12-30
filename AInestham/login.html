@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0E7490" />
+    <title>Account · Sign in – AI Nestham</title>
+    <link rel="icon" href="/assets/AIN-no-bg.webp" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="login-page">
+    <main class="login-main">
+      <section class="login-card" aria-labelledby="login-title">
+        <button class="back-button" type="button" onclick="location.href='/'">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          <span>Back</span>
+        </button>
+
+        <div class="login-heading">
+          <h1 id="login-title">Login</h1>
+          <p>Sign in to your educational account</p>
+        </div>
+
+        <form class="login-form" id="login-form">
+          <div class="field">
+            <label for="username">Username</label>
+            <div class="input-wrap">
+              <input id="username" name="username" type="text" placeholder="Enter your username" autocomplete="username" required />
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5.5 20c.5-4 2.7-6 6.5-6s6 2 6.5 6"/></svg>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="input-wrap">
+              <input id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required />
+              <button class="password-toggle" type="button" aria-label="Show password">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-5.5 9.5-5.5 9.5 5.5 9.5 5.5-3.5 5.5-9.5 5.5S2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.5"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <button class="login-submit" type="submit">Log In</button>
+        </form>
+
+        <p class="login-help">Need help? <a href="/auth/register">Create account</a></p>
+      </section>
+    </main>
+    <script>
+      document.getElementById("login-form").addEventListener("submit", function (event) {
+        event.preventDefault();
+        const username = document.getElementById("username").value.trim();
+        if (!username) return;
+        localStorage.setItem("ainesthamUsername", username);
+        sessionStorage.setItem("ainesthamLoginNonce", String(Date.now()));
+        window.location.href = "/student/dashboard";
+      });
+
+      document.querySelector(".password-toggle").addEventListener("click", function () {
+        const password = document.getElementById("password");
+        password.type = password.type === "password" ? "text" : "password";
+      });
+    </script>
+  </body>
+</html>

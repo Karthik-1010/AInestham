@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0E7490" />
+    <title>Student · Chat – AI Nestham</title>
+    <link rel="icon" href="/assets/AIN-no-bg.webp" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="chat-page">
+    <main class="companion-page" id="companion-page">
+      <section class="companion-dialog" aria-labelledby="companion-title">
+        <header class="companion-heading">
+          <div>
+            <h1 id="companion-title">Choose Your Learning Companion</h1>
+            <p>Learning: General Chat</p>
+          </div>
+          <button class="companion-close" type="button" aria-label="Close" onclick="location.href='/student/dashboard/'">×</button>
+        </header>
+
+        <div class="companion-options" role="group" aria-label="Learning companions">
+          <button class="companion-option selected" type="button" data-companion="AI Nestham" data-description="Nestham is your personal AI NESTHAM that evolves and grows stronger as you learn. It adapts to your learning style and provides personalized guidance." aria-pressed="true">
+            <span class="companion-emoji">🤖</span>
+            <span><b>AI Nestham</b><small>Your evolving AI NESTHAM</small></span>
+          </button>
+          <button class="companion-option" type="button" data-companion="Fun Characters" data-description="Meet fun cartoon companions and explore new topics together." aria-pressed="false">
+            <span class="companion-emoji">🎭</span>
+            <span><b>Fun Characters</b><small>Learn with cartoon heroes</small></span>
+          </button>
+          <button class="companion-option" type="button" data-companion="Visual Nestham" data-description="Talk with a robot buddy and learn through visual conversations." aria-pressed="false">
+            <span class="companion-emoji">🎙️</span>
+            <span><b>Visual Nestham</b><small>Talk with a robot buddy</small></span>
+          </button>
+        </div>
+
+        <section class="companion-details" aria-live="polite">
+          <span class="companion-large-emoji" id="selected-emoji">🤖</span>
+          <h2 id="selected-title">AI Nestham - Your Learning Companion</h2>
+          <p id="selected-description">Nestham is your personal AI NESTHAM that evolves and grows stronger as you learn. It adapts to your learning style and provides personalized guidance.</p>
+          <div class="companion-benefits" id="companion-benefits">
+            <span>Personalized Learning</span>
+            <span>Evolving Personality</span>
+            <span>Tracks Your Progress</span>
+          </div>
+        </section>
+
+        <button class="start-companion" id="start-companion" type="button">Start with AI Nestham</button>
+      </section>
+    </main>
+
+    <main class="chat-shell" id="chat-shell" hidden>
+      <header class="chat-header">
+        <button class="chat-back" type="button" onclick="location.href='/student/dashboard/'" aria-label="Back to dashboard">‹</button>
+        <span class="chat-avatar" id="chat-avatar">🤖</span>
+        <div class="chat-identity">
+          <h1 id="chat-title">AI Nestham</h1>
+          <p id="chat-stage">Stage: nascent • neutral</p>
+        </div>
+        <button class="chat-exit" type="button" onclick="location.href='/student/dashboard/'" aria-label="Close chat">×</button>
+      </header>
+      <div class="api-chat api-chat-fullscreen" id="student-chat">
+        <div class="api-chat-messages" role="log" aria-live="polite"></div>
+        <p class="api-chat-notice" role="alert" hidden></p>
+        <p class="api-chat-typing" aria-live="polite" hidden>Assistant is typing…</p>
+        <form class="api-chat-form">
+          <label class="sr-only" for="student-chat-input">Message</label>
+          <textarea class="api-chat-input" id="student-chat-input" maxlength="2000" placeholder="Type your message…" required></textarea>
+          <button class="api-chat-send" type="submit">Send</button>
+        </form>
+      </div>
+    </main>
+
+    <script src="/assistant-chat.js"></script>
+    <script>
+      const options = [...document.querySelectorAll(".companion-option")];
+      const companionPage = document.getElementById("companion-page");
+      const chatShell = document.getElementById("chat-shell");
+      const startButton = document.getElementById("start-companion");
+      let selectedCompanion = options[0];
+      let studentChatInitialized = false;
+
+      options.forEach((option) => {
+        option.addEventListener("click", () => {
+          options.forEach((item) => {
+            item.classList.remove("selected");
+            item.setAttribute("aria-pressed", "false");
+          });
+          selectedCompanion = option;
+          option.classList.add("selected");
+          option.setAttribute("aria-pressed", "true");
+          const companion = option.dataset.companion;
+          document.getElementById("selected-emoji").textContent = option.querySelector(".companion-emoji").textContent;
+          document.getElementById("selected-title").textContent = companion === "AI Nestham" ? "AI Nestham - Your Learning Companion" : companion;
+          document.getElementById("selected-description").textContent = option.dataset.description;
+          document.getElementById("companion-benefits").hidden = companion !== "AI Nestham";
+          startButton.textContent = `Start with ${companion}`;
+        });
+      });
+
+      startButton.addEventListener("click", () => {
+        const companion = selectedCompanion.dataset.companion;
+        const emoji = selectedCompanion.querySelector(".companion-emoji").textContent;
+        document.getElementById("chat-title").textContent = companion;
+        document.getElementById("chat-avatar").textContent = emoji;
+        if (!studentChatInitialized) {
+          studentChatInitialized = true;
+          window.AINesthamChat.initialize(document.getElementById("student-chat"));
+        }
+        companionPage.hidden = true;
+        chatShell.hidden = false;
+      });
+    </script>
+  </body>
+</html>

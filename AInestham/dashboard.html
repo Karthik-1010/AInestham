@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0E7490" />
+    <title>Student · Dashboard – AI Nestham</title>
+    <link rel="icon" href="/assets/AIN-no-bg.webp" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="dashboard-page">
+    <header class="dashboard-header">
+      <div class="dashboard-left">
+        <button class="menu-button" type="button" aria-label="Open menu">
+          <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <h1 id="welcome-heading">Welcome, Student!</h1>
+      </div>
+      <div class="dashboard-actions">
+        <button class="logout-button" type="button" onclick="location.href='/auth/login'">Logout</button>
+      </div>
+    </header>
+
+    <aside class="dashboard-sidebar" id="dashboard-sidebar">
+      <div class="sidebar-brand">
+        <img src="/assets/AIN-no-bg.webp" alt="AIN Logo" />
+        <div><h2>MENU</h2><p>Student Portal</p></div>
+        <button id="close-menu" type="button" aria-label="Close menu">×</button>
+      </div>
+      <p class="journey-label">🌟 My Learning Journey</p>
+      <nav class="sidebar-nav">
+        <button class="active"><span>📖</span><span><b>Current Chapter</b><small>Continue learning</small></span></button>
+        <button type="button" onclick="location.href='/student/chat/'"><span>🤖</span><span><b>AI Nestham</b><small>Chat with your AI Nestham</small></span></button>
+        <button><span>📊</span><span><b>Your Progress</b><small>Track your learning journey</small></span></button>
+        <button><span>👾</span><span><b>Learning Games</b><small>All games library</small></span></button>
+        <button><span>📚</span><span><b>Content Bots</b><small>Pixie Plus • Voltonix • Chemora</small></span></button>
+        <button><span>🧪</span><span><b>Labs</b><small>Hands-on experiments</small></span></button>
+        <button><span>🎯</span><span><b>Career HUB</b><small>NEET • JEE • UPSC</small></span></button>
+        <button><span>📋</span><span><b>My Portfolio</b><small>Analytics &amp; Reports</small></span></button>
+        <button disabled><span>🔒</span><span><b>Study Planner</b><small>Coming Soon</small></span></button>
+      </nav>
+    </aside>
+
+    <main class="dashboard-main">
+      <section class="dashboard-grid">
+        <article class="dashboard-card chapter-card">
+          <img src="/assets/card-teaching.webp" alt="Current Chapter" />
+          <div class="chapter-content">
+            <h2>Current Chapter</h2>
+            <h3>Chapter 1</h3>
+            <p><span class="lock-icon">⌑</span> Unlocked</p>
+            <button type="button">Continue Learning</button>
+          </div>
+        </article>
+
+        <article class="dashboard-card nestham-card">
+          <div><h2>AI Nestham</h2><p>Ready to help you learn!</p><button type="button" onclick="location.href='/student/chat/'">Chat with Nestham</button></div>
+          <img src="/assets/card-thinking.webp" alt="AI Nestham" />
+        </article>
+
+        <article class="dashboard-card games-card">
+          <img src="/assets/card-adventure.webp" alt="Learning Games" />
+          <div><h2>Learning Games</h2><p>Learn and have fun with interactive AI-powered games</p><button type="button">🏷 View All games</button></div>
+        </article>
+
+        <article class="dashboard-card progress-card">
+          <div><h2>Your Progress</h2><div class="progress-row"><span>Chapter 1</span><strong>0%</strong></div><p>0/3 variations completed</p><button type="button">View Progress</button></div>
+          <img src="/assets/card-streak.webp" alt="Your Progress" />
+        </article>
+
+        <article class="dashboard-card bots-card">
+          <img src="/assets/card-experiment.webp" alt="Content Bots" />
+          <div><h2>Content Bots</h2><p>Pixie Plus • Voltonix • Chemora</p><button type="button">Open Content Bots</button></div>
+        </article>
+
+        <article class="dashboard-card labs-card">
+          <div><h2>Labs</h2><p>Hands-on experiments</p><button type="button">Open Labs</button></div>
+          <img src="/assets/general-science-lab.webp" alt="Labs" />
+        </article>
+
+        <article class="dashboard-card career-card">
+          <img src="/assets/celebrate.webp" alt="Career HUB" />
+          <div><h2>Career HUB</h2><p>NEET • JEE • UPSC</p><button type="button">Explore Career HUB</button></div>
+        </article>
+
+        <article class="dashboard-card portfolio-card">
+          <div><h2>My Portfolio</h2><p>View your analytics, progress reports &amp; learning achievements</p><button type="button">View Portfolio</button></div>
+          <img src="/assets/card-cheering.webp" alt="My Portfolio" />
+        </article>
+
+        <article class="dashboard-card planner-card">
+          <img src="/assets/card-studying.webp" alt="Study Planner" />
+          <div><h2>Study Planner</h2><p>AI plan from your chapters &amp; Career Hub progress</p><button type="button" disabled>Open Study Planner</button></div>
+          <div class="locked-label"><span>🔒</span><b>Locked</b><small>Coming Soon</small></div>
+        </article>
+      </section>
+    </main>
+
+    <section class="assistant-widget" aria-label="AI chat assistant">
+      <div class="assistant-widget-panel" id="assistant-panel" hidden>
+        <header class="assistant-panel-header">
+          <h2>AI Assistant</h2>
+          <div class="assistant-panel-actions">
+            <span class="assistant-resize-hint">Drag the lower-right corner to resize</span>
+            <button id="minimize-assistant" type="button" aria-label="Minimize AI Assistant">−</button>
+            <button id="close-assistant" type="button" aria-label="Close AI Assistant">×</button>
+          </div>
+        </header>
+        <div class="api-chat" id="assistant-chat">
+          <div class="api-chat-messages" role="log" aria-live="polite"></div>
+          <p class="api-chat-notice" role="alert" hidden></p>
+          <p class="api-chat-typing" aria-live="polite" hidden>Assistant is typing…</p>
+          <form class="api-chat-form">
+            <label class="sr-only" for="assistant-chat-input">Message</label>
+            <textarea class="api-chat-input" id="assistant-chat-input" maxlength="2000" placeholder="Type your message…" required></textarea>
+            <button class="api-chat-send" type="submit">Send</button>
+          </form>
+        </div>
+      </div>
+      <button class="assistant-launcher" id="open-assistant" type="button" aria-controls="assistant-panel" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-5.5a7.5 7.5 0 1 1 17-4Z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg>
+        <span>AI Assistant</span>
+      </button>
+    </section>
+
+    <script src="/assistant-chat.js"></script>
+    <script>
+      const sidebar = document.getElementById("dashboard-sidebar");
+      const username = localStorage.getItem("ainesthamUsername");
+      if (username) {
+        document.getElementById("welcome-heading").textContent = `Welcome, ${username}!`;
+      }
+      document.querySelector(".menu-button").addEventListener("click", () => sidebar.classList.add("open"));
+      document.getElementById("close-menu").addEventListener("click", () => sidebar.classList.remove("open"));
+      const assistantPanel = document.getElementById("assistant-panel");
+      const assistantLauncher = document.getElementById("open-assistant");
+      const loginNonce = sessionStorage.getItem("ainesthamLoginNonce");
+      let assistantChatInitialized = false;
+      function openAssistant() {
+        assistantPanel.hidden = false;
+        assistantPanel.classList.remove("is-minimized");
+        assistantLauncher.setAttribute("aria-expanded", "true");
+        if (!assistantChatInitialized) {
+          assistantChatInitialized = true;
+          window.AINesthamChat.initialize(document.getElementById("assistant-chat"), { newSession: Boolean(loginNonce) });
+        }
+      }
+      function closeAssistant() {
+        assistantPanel.hidden = true;
+        assistantPanel.classList.remove("is-minimized");
+        assistantLauncher.setAttribute("aria-expanded", "false");
+      }
+      assistantLauncher.addEventListener("click", openAssistant);
+      document.getElementById("minimize-assistant").addEventListener("click", () => {
+        assistantPanel.classList.add("is-minimized");
+        assistantLauncher.setAttribute("aria-expanded", "false");
+      });
+      document.getElementById("close-assistant").addEventListener("click", closeAssistant);
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !assistantPanel.hidden) closeAssistant();
+      });
+      document.querySelector(".logout-button").addEventListener("click", () => {
+        closeAssistant();
+        sessionStorage.removeItem("ainesthamLoginNonce");
+        sessionStorage.removeItem("ainesthamChatSessionToken");
+        localStorage.removeItem("ainesthamUsername");
+      });
+
+      if (loginNonce) {
+        openAssistant();
+        sessionStorage.removeItem("ainesthamLoginNonce");
+      }
+    </script>
+  </body>
+</html>
